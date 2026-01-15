@@ -1,0 +1,135 @@
+<html lang="pl">
+	<head>
+	    <meta charset="utf-8">
+        <title>Koszyk zakupów</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+        <script src="https://code.jquery.com/ui/1.14.0/jquery-ui.js"></script>
+        <style>
+            table, th, td {
+                border: 2px solid black;
+                border-collapse: collapse;
+            }
+            th, td {
+                width: 175px;
+                height: 175px;
+                padding: 25px;
+                text-align: center;
+            }
+            th {
+                height: 50px;
+            }
+            .czerwone {
+                background-color: red;
+            }
+            .zolte {
+                background-color: yellow;
+            }
+        </style>
+	</head>
+	<body>
+        <table style="font-weight: bold;">
+            <tr>
+                <th>Towar</th>
+                <th>Liczba sztuk</th>
+                <th>Edytuj</th>
+                <th>Zamów</th>
+            </tr>
+            <tr>
+                <td><img src="maslo.webp"></td>
+                <td id="pudlo_maslo"><input type="number" min="0" id="liczba_maslo" value="0"></td>
+                <td><button id="zatwierdz_maslo">Zatwierdź</button></td>
+                <td><button id="zamow_maslo">Zamów</button></td>
+            </tr>
+            <tr>
+                <td><img src="chleb.webp"></td>
+                <td id="pudlo_chleb"><input type="number" min="0" id="liczba_chleb" value="0"></td>
+                <td><button id="zatwierdz_chleb">Zatwierdź</button></td>
+                <td><button id="zamow_chleb">Zamów</button></td>
+            </tr>
+            <tr>
+                <td><img src="czekolada.webp"></td>
+                <td id="pudlo_czekolada"><input type="number" min="0" id="liczba_czekolada" value="0"></td>
+                <td><button id="zatwierdz_czekolada">Zatwierdź</button></td>
+                <td><button id="zamow_czekolada">Zamów</button></td>
+            </tr>
+        </table>
+        <h1>Podsumowanie</h1>
+        <label>Masło: </label><p id="suma_maslo"></p><br>
+        <label>Chleb: </label><p id="suma_chleb"></p><br>
+        <label>Czekolada: </label><p id="suma_czekolada"></p><br>
+        <script>
+            let ilosc_maslo = 0;
+            let ilosc_chleb = 0;
+            let ilosc_czekolada = 0;
+
+            const interwal_maslo = setInterval(
+                function() {
+                    if(document.getElementById("liczba_maslo").value == 0) {
+                        $("#pudlo_maslo").addClass("czerwone");
+                        $("#pudlo_maslo").removeClass("zolte");
+                    }
+                    else
+                        if(document.getElementById("liczba_maslo").value != ilosc_maslo) {
+                            $("#pudlo_maslo").addClass("zolte");
+                            $("#pudlo_maslo").removeClass("czerwone");
+                        }
+                        else {
+                            $("#pudlo_maslo").removeClass("czerwone");
+                            $("#pudlo_maslo").removeClass("zolte");
+                        }
+                }, 500
+            );
+            const interwal_chleb = setInterval(
+                function() {
+                    if(document.getElementById("liczba_chleb").value == 0) {
+                        $("#pudlo_chleb").addClass("czerwone");
+                        $("#pudlo_chleb").removeClass("zolte");
+                    }
+                    else
+                        if(document.getElementById("liczba_chleb").value != ilosc_chleb) {
+                            $("#pudlo_chleb").addClass("zolte");
+                            $("#pudlo_chleb").removeClass("czerwone");
+                        }
+                        else {
+                            $("#pudlo_chleb").removeClass("czerwone");
+                            $("#pudlo_chleb").removeClass("zolte");
+                        }
+                }, 500
+            );
+            const interwal_czekolada = setInterval(
+                function() {
+                    if(document.getElementById("liczba_czekolada").value == 0) {
+                        $("#pudlo_czekolada").addClass("czerwone");
+                        $("#pudlo_czekolada").removeClass("zolte");
+                    }
+                    else
+                        if(document.getElementById("liczba_czekolada").value != ilosc_czekolada) {
+                            $("#pudlo_czekolada").addClass("zolte");
+                            $("#pudlo_czekolada").removeClass("czerwone");
+                        }
+                        else {
+                            $("#pudlo_czekolada").removeClass("czerwone");
+                            $("#pudlo_czekolada").removeClass("zolte");
+                        }
+                }, 500
+            );
+
+            $("#zatwierdz_maslo").click(
+                function() {
+                    ilosc_maslo = document.getElementById("liczba_maslo").value;
+                }
+            )
+            $("#zatwierdz_chleb").click(
+                function() {
+                    ilosc_chleb = document.getElementById("liczba_chleb").value;
+                }
+            )
+            $("#zatwierdz_czekolada").click(
+                function() {
+                    ilosc_czekolada = document.getElementById("liczba_czekolada").value;
+                }
+            )
+        </script>
+    </body>
+</html>
